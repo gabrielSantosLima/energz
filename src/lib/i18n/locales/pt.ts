@@ -28,6 +28,8 @@ export const pt = {
     chartEmpty: 'Adicione mais medições para ver o gráfico.',
     editLastMeasurement: 'Editar última medição',
     editLastMeasurementHint: 'Sem variação no consumo ou na produção.',
+    lastMeasurement: 'Última medição',
+    noVariation: 'Sem variação',
     billHistory: 'Histórico de contas',
     billForecast: 'Previsão da conta atual',
     billForecastHint: 'Baseada em {{count}} contas passadas',
@@ -416,6 +418,42 @@ export const pt = {
       dockHint: 'Fixada acima da barra de navegação',
       dockStageHint:
         'A barra fica acima da barra de navegação e expande no mesmo lugar.',
+    },
+    latestRecord: {
+      open: 'Protótipos de última medição',
+      title: 'Última medição',
+      subtitle:
+        'Cartão compacto mockado para mostrar a última medição na tela inicial. Nada é salvo.',
+      prototypeBadge: 'Protótipo · dados mockados',
+      scenarioControl: 'Estado simulado',
+      scenarios: {
+        normal: 'Com variação',
+        noConsumption: 'Sem variação no consumo',
+        noProduction: 'Sem variação na produção',
+        noVariation: 'Sem variação em ambos',
+        previousFlagged: 'Alerta em leitura anterior',
+        single: 'Primeira medição',
+        empty: 'Sem medições',
+      },
+      scenariosHint: {
+        normal:
+          'Última medição com variação no consumo e na produção. O cartão aparece normal, sem alerta.',
+        noConsumption:
+          'A última medição não variou o consumo em relação à anterior. O alerta e o botão de editar aparecem no cartão.',
+        noProduction:
+          'A última medição não variou a produção em relação à anterior. O alerta e o botão de editar aparecem no cartão.',
+        noVariation:
+          'A última medição não variou nem o consumo nem a produção. O alerta e o botão de editar aparecem no cartão.',
+        previousFlagged:
+          'A última medição tem variação normal, mas uma leitura anterior ficou sem variação. O alerta aparece e o botão de editar aponta para essa leitura anterior.',
+        single:
+          'Existe apenas uma medição; não há leitura anterior para comparar. O cartão aparece sem alerta.',
+        empty:
+          'Sem medições cadastradas. O cartão não é apresentado.',
+      },
+      label: 'Última medição',
+      noVariation: 'Sem variação',
+      emptyCard: 'Nenhuma medição cadastrada — o cartão não aparece aqui.',
     },
   },
   billScan: {

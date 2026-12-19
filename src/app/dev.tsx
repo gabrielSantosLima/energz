@@ -75,6 +75,10 @@ export default function DevScreen() {
           label={t('dev.quickMeasure.open')}
           onPress={() => navigate('/dev-quick-measure')}
         />
+        <Button
+          label={t('dev.latestRecord.open')}
+          onPress={() => navigate('/dev-latest-record')}
+        />
         <Button label={t('dev.scan')} onPress={() => navigate('/bill-scan')} />
         <Button
           label={t('dev.parse')}

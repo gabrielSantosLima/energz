@@ -50,6 +50,7 @@ const HIDDEN_NAV_ROUTES = new Set([
   '/backup-settings',
   '/sync',
   '/dev-quick-measure',
+  '/dev-latest-record',
 ]);
 
 export default function RootLayout() {

@@ -9,6 +9,7 @@ import { BillHistoryCard } from '@/components/dashboard/bill-history-card';
 import { CycleChart } from '@/components/dashboard/cycle-chart';
 import { EnergyOverviewCard } from '@/components/dashboard/energy-overview-card';
 import { EnergyOverviewCardSkeleton } from '@/components/dashboard/energy-overview-card-skeleton';
+import { LatestMeasurementCard } from '@/components/dashboard/latest-measurement-card';
 import {
   QuickMeasureCard,
   type QuickMeasurementInput,
@@ -20,6 +21,7 @@ import { useToast } from '@/contexts/toast';
 import {
   buildIntervals,
   findMeasurementsWithoutVariation,
+  type Measurement,
 } from '@/domain/entities/measurement';
 import { useAgentSetup } from '@/hooks/use-agent-setup';
 import { useCycles } from '@/hooks/use-cycles';
@@ -277,19 +279,31 @@ export default function DashboardScreen() {
               accent: colors.accent,
               higherIsBetter: true,
             }}
-            onQuickAdd={() => setQuickOpen(true)}
-            onEditLast={
-              editTarget
-                ? () =>
-                    navigate({
-                      pathname: '/measurement',
-                      params: { id: editTarget.id },
-                    })
-                : undefined
-            }
           />
         </View>
       )}
+
+      {lastReading ? (
+        <View style={styles.lastMeasurementCard}>
+          <LatestMeasurementCard
+            measurement={lastReading}
+            editTarget={editTarget}
+            onEdit={(measurement: Measurement) =>
+              navigate({
+                pathname: '/measurement',
+                params: { id: measurement.id },
+              })
+            }
+            onOpen={(measurement: Measurement) =>
+              navigate({
+                pathname: '/measurement',
+                params: { id: measurement.id },
+              })
+            }
+            onQuickAdd={() => setQuickOpen(true)}
+          />
+        </View>
+      ) : null}
 
       {quickOpen ? (
         <View style={styles.quickCard}>
@@ -436,6 +450,9 @@ const styles = StyleSheet.create({
   metricsRow: {
     flexDirection: 'column',
     gap: spacing.md,
+    marginBottom: spacing.xl,
+  },
+  lastMeasurementCard: {
     marginBottom: spacing.xl,
   },
   quickCard: {

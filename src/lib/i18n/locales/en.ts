@@ -28,6 +28,8 @@ export const en = {
     chartEmpty: 'Add more measurements to see the chart.',
     editLastMeasurement: 'Edit last measurement',
     editLastMeasurementHint: 'No consumption or production change.',
+    lastMeasurement: 'Latest measurement',
+    noVariation: 'No variation',
     billHistory: 'Bill history',
     billForecast: 'Current bill forecast',
     billForecastHint: 'Based on {{count}} past bills',
@@ -414,6 +416,42 @@ export const en = {
       embeddedHint: 'This trigger already exists inside the overview card.',
       dockHint: 'Pinned above the tab bar',
       dockStageHint: 'The dock stays above the tab bar and expands in place.',
+    },
+    latestRecord: {
+      open: 'Latest measurement prototypes',
+      title: 'Latest measurement',
+      subtitle:
+        'Mocked compact card to show the latest measurement on the dashboard. Nothing is saved.',
+      prototypeBadge: 'Prototype · mock data',
+      scenarioControl: 'Simulated state',
+      scenarios: {
+        normal: 'With variation',
+        noConsumption: 'No consumption variation',
+        noProduction: 'No production variation',
+        noVariation: 'No variation in both',
+        previousFlagged: 'Alert on a previous reading',
+        single: 'First measurement',
+        empty: 'No measurements',
+      },
+      scenariosHint: {
+        normal:
+          'Latest measurement varied both consumption and production. The card renders normally, without an alert.',
+        noConsumption:
+          'Latest measurement did not change consumption compared to the previous one. The alert and edit button appear inside the card.',
+        noProduction:
+          'Latest measurement did not change production compared to the previous one. The alert and edit button appear inside the card.',
+        noVariation:
+          'Latest measurement did not change consumption or production. The alert and edit button appear inside the card.',
+        previousFlagged:
+          'The latest measurement has normal variation, but an earlier reading had no variation. The alert appears and the edit button points to that earlier reading.',
+        single:
+          'Only one measurement exists, so there is no previous reading to compare. The card renders without an alert.',
+        empty:
+          'No measurements saved. The card is not shown.',
+      },
+      label: 'Latest measurement',
+      noVariation: 'No variation',
+      emptyCard: 'No measurements yet — the card is not shown here.',
     },
   },
   billScan: {
